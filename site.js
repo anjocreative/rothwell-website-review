@@ -1,13 +1,37 @@
 import {startMotion} from './motion.js';
 document.documentElement.classList.add('js');
-const motion=startMotion();
+
 const $ = selector => document.querySelector(selector);
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 let config;
 async function getConfig(){
- if(!config){const response=await fetch('site.json');if(!response.ok)throw Error('The book information could not be loaded. Please reload this page.');config=await response.json();}
+ if(!config){const response=await fetch('site.json',{cache:'no-cache'});if(!response.ok)throw Error('The book information could not be loaded. Please reload this page.');config=await response.json();}
  return config;
 }
+
+// Render catalogues from one editable source. Existing static cards remain a fallback.
+const safeUrl = (value) => {try {const u=new URL(value,location.href);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}};
+function bookCard(book,heading){
+ const image=safeUrl(book.image),title=escapeHtml(book.title),id=escapeHtml(book.id),category=escapeHtml(book.category||'fiction');
+ return `<article class="book-card" id="${id}" data-category="${category}" data-search="${escapeHtml([book.title,book.subtitle,book.categoryLabel,book.description].filter(Boolean).join(' ').toLowerCase())}"><button class="book-stage" type="button" data-book="${id}" aria-label="View details for ${title}">${image?`<img src="${escapeHtml(image)}" alt="${escapeHtml(book.alt||book.title+' book cover')}" width="350" height="500" loading="lazy">`:`<span class="cover-placeholder">${title}</span>`}</button><div class="book-info"><p class="eyebrow">${escapeHtml(book.categoryLabel||book.collection||'Book')}</p><${heading}>${title}</${heading}>${book.subtitle?`<p class="book-subtitle">${escapeHtml(book.subtitle)}</p>`:''}<button class="book-detail-link" type="button" data-book="${id}">About this book<span class="sr-only">: ${title}</span></button></div></article>`;
+}
+try{
+ const data=await getConfig();
+ for(const grid of document.querySelectorAll('[data-collection]')){
+  const books=data.books.filter(book=>(book.collection||'fiction')===grid.dataset.collection);
+  const limit=Number(grid.dataset.limit)||books.length;
+  grid.innerHTML=books.slice(0,limit).map(book=>bookCard(book,grid.dataset.heading==='h2'?'h2':'h3')).join('');
+  grid.hidden=books.length===0;
+  const fallback=document.querySelector('[data-empty-collection="'+grid.dataset.collection+'"]');
+  if(fallback)fallback.hidden=books.length>0;
+ }
+ for(const area of document.querySelectorAll('[data-channel]')){
+  const link=safeUrl(data.author.youtube?.[area.dataset.channel]||'');
+  if(data.author.youtube?.[area.dataset.channel]&&link){const a=document.createElement('a');a.className='button button-outline';a.href=link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Watch on YouTube';area.replaceChildren(a);}
+ }
+}catch(error){console.warn('Catalogue data could not be refreshed:',error);}
+
+const motion=startMotion();
 const menu=$('.menu-toggle'),nav=$('#main-nav');
 const mobileMenu=matchMedia('(max-width:640px)');
 const menuLabel=menu?.querySelector('.menu-label');
@@ -45,7 +69,7 @@ for(const button of document.querySelectorAll('[data-book]')){
   try{
    const data=await getConfig();if(!dialog.open||request!==bookRequest)return;
    const book=data.books.find(item=>item.id===button.dataset.book);if(!book)throw Error('This title is unavailable. Explore the author’s Amazon store for the complete catalogue.');
-   content.innerHTML=`<div class="dialog-book"><img src="${escapeHtml(book.image)}" alt="${escapeHtml(book.alt)}" width="350" height="500"><div><p class="eyebrow">${escapeHtml(book.categoryLabel)}</p><h2 id="dialog-title">${escapeHtml(book.title)}</h2><p class="dialog-subtitle">${escapeHtml(book.subtitle)}</p><p class="dialog-description">${escapeHtml(book.detail)}</p><a class="button" href="${escapeHtml(data.author.amazon)}" target="_blank" rel="noopener noreferrer">Amazon store<span class="sr-only"> (opens in a new tab)</span></a></div></div>`;
+   content.innerHTML=`<div class="dialog-book"><img src="${escapeHtml(book.image)}" alt="${escapeHtml(book.alt)}" width="350" height="500"><div><p class="eyebrow">${escapeHtml(book.categoryLabel)}</p><h2 id="dialog-title">${escapeHtml(book.title)}</h2><p class="dialog-subtitle">${escapeHtml(book.subtitle)}</p><p class="dialog-description">${escapeHtml(book.detail||book.description||'')}</p><a class="button" href="${escapeHtml(safeUrl(book.url||data.author.amazon))}" target="_blank" rel="noopener noreferrer">Amazon store<span class="sr-only"> (opens in a new tab)</span></a></div></div>`;
   }catch(error){if(dialog.open&&request===bookRequest)content.innerHTML=`<h2 id="dialog-title">Book details unavailable</h2><p class="dialog-description" role="alert">${escapeHtml(error.message)}</p><p><a class="text-link" href="books.html">Browse books</a></p>`;}
  });
 }
