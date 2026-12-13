@@ -10,7 +10,7 @@ async function getConfig(){
 }
 
 // Render catalogues from one editable source. Existing static cards remain a fallback.
-const safeUrl = (value) => {try {const u=new URL(value,location.href);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}};
+const safeUrl = (value) => {if(!value)return '';try {const u=new URL(value,location.href);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}};
 function bookCard(book,heading){
  const image=safeUrl(book.image),title=escapeHtml(book.title),id=escapeHtml(book.id),category=escapeHtml(book.category||'fiction');
  return `<article class="book-card" id="${id}" data-category="${category}" data-search="${escapeHtml([book.title,book.subtitle,book.categoryLabel,book.description].filter(Boolean).join(' ').toLowerCase())}"><button class="book-stage" type="button" data-book="${id}" aria-label="View details for ${title}">${image?`<img src="${escapeHtml(image)}" alt="${escapeHtml(book.alt||book.title+' book cover')}" width="350" height="500" loading="lazy">`:`<span class="cover-placeholder">${title}</span>`}</button><div class="book-info"><p class="eyebrow">${escapeHtml(book.categoryLabel||book.collection||'Book')}</p><${heading}>${title}</${heading}>${book.subtitle?`<p class="book-subtitle">${escapeHtml(book.subtitle)}</p>`:''}<button class="book-detail-link" type="button" data-book="${id}">About this book<span class="sr-only">: ${title}</span></button></div></article>`;
@@ -69,7 +69,7 @@ for(const button of document.querySelectorAll('[data-book]')){
   try{
    const data=await getConfig();if(!dialog.open||request!==bookRequest)return;
    const book=data.books.find(item=>item.id===button.dataset.book);if(!book)throw Error('This title is unavailable. Explore the author’s Amazon store for the complete catalogue.');
-   content.innerHTML=`<div class="dialog-book"><img src="${escapeHtml(book.image)}" alt="${escapeHtml(book.alt)}" width="350" height="500"><div><p class="eyebrow">${escapeHtml(book.categoryLabel)}</p><h2 id="dialog-title">${escapeHtml(book.title)}</h2><p class="dialog-subtitle">${escapeHtml(book.subtitle)}</p><p class="dialog-description">${escapeHtml(book.detail||book.description||'')}</p><a class="button" href="${escapeHtml(safeUrl(book.url||data.author.amazon))}" target="_blank" rel="noopener noreferrer">Amazon store<span class="sr-only"> (opens in a new tab)</span></a></div></div>`;
+   content.innerHTML=`<div class="dialog-book">${safeUrl(book.image)?`<img src="${escapeHtml(safeUrl(book.image))}" alt="${escapeHtml(book.alt||book.title+' book cover')}" width="350" height="500">`:'<span class="cover-placeholder">Cover not available</span>'}<div><p class="eyebrow">${escapeHtml(book.categoryLabel)}</p><h2 id="dialog-title">${escapeHtml(book.title)}</h2><p class="dialog-subtitle">${escapeHtml(book.subtitle)}</p><p class="dialog-description">${escapeHtml(book.detail||book.description||'')}</p><a class="button" href="${escapeHtml(safeUrl(book.url||data.author.amazon))}" target="_blank" rel="noopener noreferrer">Amazon store<span class="sr-only"> (opens in a new tab)</span></a></div></div>`;
   }catch(error){if(dialog.open&&request===bookRequest)content.innerHTML=`<h2 id="dialog-title">Book details unavailable</h2><p class="dialog-description" role="alert">${escapeHtml(error.message)}</p><p><a class="text-link" href="books.html">Browse books</a></p>`;}
  });
 }
