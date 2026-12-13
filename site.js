@@ -25,10 +25,16 @@ try{
   const fallback=document.querySelector('[data-empty-collection="'+grid.dataset.collection+'"]');
   if(fallback)fallback.hidden=books.length>0;
  }
+ const availableChannels=new Set();
  for(const area of document.querySelectorAll('[data-channel]')){
   const link=safeUrl(data.author.youtube?.[area.dataset.channel]||'');
-  if(data.author.youtube?.[area.dataset.channel]&&link){const a=document.createElement('a');a.className='button button-outline';a.href=link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Watch on YouTube';area.replaceChildren(a);}
+  if(link){const a=document.createElement('a');a.className='button button-outline';a.href=link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Watch on YouTube';area.replaceChildren(a);availableChannels.add(area.dataset.channel);}
+  const card=area.closest('[data-video-card]');if(card)card.hidden=!link;
  }
+ const hasVideo=Boolean(safeUrl(data.author.youtube?.fiction)||safeUrl(data.author.youtube?.nonfiction));
+ for(const navLink of document.querySelectorAll('[data-video-nav]'))navLink.hidden=!hasVideo;
+ for(const section of document.querySelectorAll('[data-video-section]'))section.hidden=![...section.querySelectorAll('[data-channel]')].some(a=>availableChannels.has(a.dataset.channel));
+ for(const fallback of document.querySelectorAll('[data-video-fallback]'))fallback.hidden=hasVideo;
 }catch(error){console.warn('Catalogue data could not be refreshed:',error);}
 
 const motion=startMotion();
@@ -53,7 +59,7 @@ document.addEventListener('keydown',event=>{
  if(menu?.getAttribute('aria-expanded')!=='true')return;
  if(event.key==='Escape'){event.preventDefault();closeMenu(true);}
  if(event.key==='Tab'){
-  const controls=[menu,...nav.querySelectorAll('a')],first=controls[0],last=controls.at(-1);
+  const controls=[menu,...nav.querySelectorAll('a:not([hidden])')],first=controls[0],last=controls.at(-1);
   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
  }
@@ -78,7 +84,10 @@ dialog?.addEventListener('click',event=>{if(event.target===dialog){const rect=di
 dialog?.addEventListener('close',()=>{bookRequest++;lastBookButton?.focus();});
 
 // Filters preserve keyboard focus and expose result counts to assistive technology.
-const search=$('#book-search'),filters=[...document.querySelectorAll('[data-filter]')];
+const search=$('#book-search');
+const filterGroup=$('.book-filters');
+if(filterGroup&&config?.books){const labels={series:'Series',stories:'Short stories',fiction:'Fiction / novels',poetry:'Poetry',plays:'Stage plays',scripts:'TV scripts',professional:'Professional books',other:'Other'};const collection=document.querySelector('[data-collection]')?.dataset.collection||'fiction';const categories=[...new Set(config.books.filter(b=>(b.collection||'fiction')===collection).map(b=>b.category||'fiction'))];filterGroup.replaceChildren(...['all',...categories].map(category=>{const button=document.createElement('button');button.type='button';button.dataset.filter=category;button.setAttribute('aria-pressed',String(category==='all'));button.textContent=category==='all'?'All books':labels[category]||category;return button;}));}
+const filters=[...document.querySelectorAll('[data-filter]')];
 if(search){
  const cards=[...document.querySelectorAll('.book-card')],count=$('#book-count'),empty=$('#catalogue-empty');
  const initial=new URL(location.href).searchParams;let category=initial.get('category')||'all';if(!filters.some(button=>button.dataset.filter===category))category='all';search.value=initial.get('q')||'';
