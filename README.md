@@ -1,29 +1,24 @@
-# William J. Rothwell · Website design review
+# William J. Rothwell — author website review
 
-The website is published with GitHub Pages from this repository’s main branch.
+Live review: https://anjocreative.github.io/rothwell-website-review/
 
-Live website: https://anjocreative.github.io/rothwell-website-review/
+The site has separate fiction and nonfiction collections, an author biography, video links and a reader contact page. GitHub Pages publishes the main branch.
 
-## Review the design
+## Edit books and videos
 
-![Desktop design preview](review/homepage.jpg)
+Open https://anjocreative.github.io/rothwell-website-review/catalogue-editor.html to add or edit titles, cover paths, descriptions, categories and YouTube URLs in a form. Save each book, then download the updated site.json file. A repository user with write access must replace site.json on GitHub to publish the edits. Upload approved covers to assets/images/ first, or use an authorized hosted cover URL.
 
-The image above is a screenshot. To use the interactive website, download the repository as a ZIP, extract it, and run this command in the folder:
+The editor does not authenticate or publish changes itself. A hosted CMS with authenticated publishing is a separate production setup. The fiction and nonfiction grids read site.json directly, so normal catalogue updates do not require rebuilding or editing HTML. The original build.py is a legacy prototype generator; do not run it over the revised author pages.
 
-```sh
-python3 -m http.server 8020 --bind 127.0.0.1
-```
+## Production checklist
 
-Then open http://127.0.0.1:8020/index.html on your own computer.
+- Obtain approved nonfiction titles, descriptions, covers, and direct purchase links.
+- Confirm both official YouTube URLs.
+- Confirm contact email with the author.
+- Configure authenticated CMS and direct message delivery if required.
+- Confirm production domain, search indexing and permissions; review pages currently carry noindex.
+- Verify desktop/mobile layout and all links in the published deployment.
 
-## Editing
+The current contact form prepares an email draft for the reader to send using their email app. No message is sent automatically from the website.
 
-Images are in `assets/images/`. Update their paths and alt text in `site.json`, or replace files at the same paths. Text, book details and author information are centralized in `site.json`; page-level markup is in `build.py`. After editing the configuration, run `python3 build.py`. Styling is in `styles.css`; interactions are in `site.js` and `motion.js`.
-
-## Sharing and unpublishing
-
-Anyone can open the live website without signing in. The repository and its source files are also public.
-
-To unpublish the website, open Settings → Pages and use Unpublish site, or set the publishing branch to None and save. Unpublishing the website does not automatically make this repository private; change repository visibility separately if desired.
-
-See SOURCE-NOTES.md for provenance. Fonts retain their included licenses. No contact-form backend is included; the form prepares an email draft without sending it.
+The review is public; no private information or unpublished material should be uploaded. See SOURCE-NOTES.md for provenance and included font licenses.
