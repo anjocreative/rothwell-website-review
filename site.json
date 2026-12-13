@@ -1,0 +1,183 @@
+{
+  "author": {
+    "name": "William J. Rothwell",
+    "displayName": "Dr. William J. Rothwell",
+    "role": "Author, educator & storyteller",
+    "email": "wjr9@psu.edu",
+    "portrait": "assets/images/william-rothwell-portrait.avif",
+    "portraitAlt": "Dr. William J. Rothwell, wearing glasses, a dark suit and a red tie",
+    "amazon": "https://www.amazon.com/stores/author/B08RQJQ2Z3/allbooks",
+    "faculty": "https://ed.psu.edu/directory/dr-william-rothwell",
+    "hallOfFame": "https://halloffame.outreach.ou.edu/Inductions/Inductee-Details/william-j-rothwell"
+  },
+  "images": {
+    "reading": "assets/images/reading-detail.avif",
+    "openBook": "assets/images/open-book.avif",
+    "editorialPortrait": "assets/images/rothwell-editorial.avif"
+  },
+  "books": [
+    {
+      "id": "crossroads",
+      "title": "At the Crossroads of Fire and Choice",
+      "subtitle": "The Hekate Saga · Book One",
+      "category": "series",
+      "categoryLabel": "The Hekate Saga",
+      "image": "assets/images/at-the-crossroads.avif",
+      "alt": "At the Crossroads of Fire and Choice book cover, by William J. Rothwell",
+      "description": "Enter The Hekate Saga with its first book, At the Crossroads of Fire and Choice.",
+      "detail": "The opening book in The Hekate Saga. Explore the author’s Amazon catalogue for the publisher’s description, available editions and current purchase information.",
+      "tone": "mist"
+    },
+    {
+      "id": "central-illinois",
+      "title": "Central, Illinois",
+      "subtitle": "Stories of a Small Town",
+      "category": "stories",
+      "categoryLabel": "Story collection",
+      "image": "assets/images/central-illinois.avif",
+      "alt": "Central, Illinois: Stories of a Small Town book cover, by William J. Rothwell",
+      "description": "Small-town life takes the foreground in this collection of stories.",
+      "detail": "Central, Illinois carries the subtitle Stories of a Small Town. Visit the author’s Amazon catalogue for the full description and available editions.",
+      "tone": "blue"
+    },
+    {
+      "id": "relics",
+      "title": "Relics of the Lost World",
+      "subtitle": "Stories of discovery and lost antiquities",
+      "category": "stories",
+      "categoryLabel": "Story collection",
+      "image": "assets/images/relics-of-the-lost-world.avif",
+      "alt": "Relics of the Lost World book cover, by William J. Rothwell",
+      "description": "A collection of short stories about the discovery of lost antiquities.",
+      "detail": "Discover a short-story collection centred on lost antiquities. The author’s Amazon catalogue contains the publisher’s description, formats and purchase options.",
+      "tone": "stone"
+    },
+    {
+      "id": "sun-king",
+      "title": "The Sun King Awakens",
+      "subtitle": "Fiction by William J. Rothwell",
+      "category": "fiction",
+      "categoryLabel": "Fiction",
+      "image": "assets/images/the-sun-king-awakens.avif",
+      "alt": "The Sun King Awakens book cover, by William J. Rothwell",
+      "description": "Explore another title from William J. Rothwell’s fiction collection.",
+      "detail": "Explore The Sun King Awakens in the author’s fiction collection. Visit the Amazon store for the publisher’s full description, current editions and purchase information.",
+      "tone": "sand"
+    }
+  ],
+  "features": [
+    {
+      "label": "Penn State · 2025",
+      "title": "A career dedicated to developing people",
+      "description": "Penn State reflects on Rothwell’s retirement after more than three decades of teaching, writing and mentorship.",
+      "url": "https://www.psu.edu/news/education/story/william-rothwell-retires-after-three-decades-college-education-faculty"
+    },
+    {
+      "label": "OD Network · 2022",
+      "title": "Lifetime Achievement Award",
+      "description": "Penn State documents recognition of his enduring contribution to organization development.",
+      "url": "https://www.psu.edu/news/education/story/education-professor-william-rothwell-receive-lifetime-achievement-award"
+    },
+    {
+      "label": "Hall of Fame · 2023",
+      "title": "A place in the history of adult education",
+      "description": "The official inductee profile explores his work in learning, talent development and succession planning.",
+      "url": "https://halloffame.outreach.ou.edu/Inductions/Inductee-Details/william-j-rothwell"
+    }
+  ],
+  "about": {
+    "biography": [
+      "His education began in English, with a bachelor’s degree from Illinois State University and graduate study at the University of Illinois Urbana-Champaign. He later earned a doctorate specialising in human resource development and a business administration master’s degree.",
+      "Before joining Penn State in 1993, Rothwell worked in human resources, training and organization development in government and business. That practical experience informed his teaching, research and consulting on workplace learning, leadership and talent development.",
+      "At Penn State, his career connected workforce education with the challenges organisations face in developing people. His work also included leadership in the online Organization Development and Change graduate program.",
+      "He retired in 2025 and became an emeritus Distinguished Professor of Education. Alongside his professional writing, the fiction collection presented here offers readers another way into his work."
+    ],
+    "media": [
+      {
+        "label": "Penn State · June 2025",
+        "title": "Three decades of teaching, writing and mentorship",
+        "description": "A retirement feature traces his path from English studies to workforce education, including his international teaching and professional writing.",
+        "url": "https://www.psu.edu/news/education/story/william-rothwell-retires-after-three-decades-college-education-faculty",
+        "image": "assets/images/penn-state-feature.avif",
+        "imageAlt": "Portrait of William J. Rothwell wearing glasses, a suit and a red tie",
+        "imageCaption": "William J. Rothwell · Portrait from the supplied reference website."
+      },
+      {
+        "label": "Penn State · 2022",
+        "title": "Recognition from the Organization Development Network",
+        "description": "University coverage of the Lifetime Achievement Award and his contribution to organization development.",
+        "url": "https://www.psu.edu/news/education/story/education-professor-william-rothwell-receive-lifetime-achievement-award",
+        "image": "assets/images/lifetime-award-feature.avif",
+        "imageAlt": "Portrait of William J. Rothwell wearing glasses and a dark suit",
+        "imageCaption": "William J. Rothwell · Photo from the supplied reference website."
+      },
+      {
+        "label": "Penn State · October 2023",
+        "title": "Induction into the adult education Hall of Fame",
+        "description": "A university feature on his work in workplace learning, succession planning and talent management, and his commitment to mentoring scholars.",
+        "url": "https://www.psu.edu/news/education/story/rothwell-named-international-adult-and-continuing-education-hall-fame",
+        "image": "assets/images/hall-of-fame-feature.avif",
+        "imageAlt": "William J. Rothwell holding an award plaque",
+        "imageCaption": "William J. Rothwell · Photo from the supplied reference website."
+      },
+      {
+        "label": "World Campus · June 2022",
+        "title": "Developing people through online education",
+        "description": "Penn State World Campus profiles his role in the online Organization Development and Change program in its coverage of the lifetime achievement award.",
+        "url": "https://www.worldcampus.psu.edu/about-us/news-and-features/faculty-member-who-teaches-online-to-receive-lifetime-achievement-award",
+        "image": "assets/images/open-book.avif",
+        "imageAlt": "A reader holding an open book",
+        "imageCaption": "Reading and lifelong learning · Editorial image."
+      }
+    ],
+    "profiles": [
+      {
+        "label": "Penn State College of Education",
+        "title": "Official academic biography",
+        "description": "Education, professional experience, certifications and emeritus status.",
+        "url": "https://ed.psu.edu/directory/dr-william-rothwell"
+      },
+      {
+        "label": "Penn State Workforce Education",
+        "title": "Program faculty background",
+        "description": "A program profile documenting his teaching, industry experience and consulting background.",
+        "url": "https://ed.psu.edu/wfed-od-c-faculty"
+      },
+      {
+        "label": "International Adult & Continuing Education Hall of Fame",
+        "title": "Official inductee profile",
+        "description": "Professional contributions, publications and mentorship.",
+        "url": "https://halloffame.outreach.ou.edu/Inductions/Inductee-Details/william-j-rothwell"
+      },
+      {
+        "label": "Amazon",
+        "title": "Author’s book catalogue",
+        "description": "Explore the wider catalogue and available editions.",
+        "url": "https://www.amazon.com/stores/author/B08RQJQ2Z3/allbooks"
+      }
+    ]
+  },
+  "positioning": {
+    "eyebrow": "Educator. Researcher. Author.",
+    "headline": "William J.",
+    "headlineSecond": "Rothwell.",
+    "headlineEmphasis": "",
+    "introduction": "He began in English. His career became a study of how people learn, work and lead. Over 40 years in education, research, consulting and professional writing; emeritus Distinguished Professor of Education at Penn State.",
+    "experienceSource": "https://www.psu.edu/news/education/story/rothwell-named-international-adult-and-continuing-education-hall-fame",
+    "areas": [
+      {
+        "title": "Workforce education",
+        "description": "Learning and development in the workplace, informed by experience in government, business and higher education."
+      },
+      {
+        "title": "Organization development",
+        "description": "Professional work connecting organisational change with the development of people."
+      },
+      {
+        "title": "Succession & talent",
+        "description": "Research and writing on succession planning, talent management and developing future leaders."
+      }
+    ],
+    "sceneDescription": "An educator and author with over 40 years in learning and development. Emeritus Distinguished Professor of Education at Penn State."
+  }
+}

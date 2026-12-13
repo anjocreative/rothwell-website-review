@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-13",
+  "scope": "Local-only static author-site redesign",
+  "pages": 4,
+  "responsiveChecks": [
+    {
+      "h1": 1,
+      "page": "/index.html",
+      "scroll": 320,
+      "width": 320
+    },
+    {
+      "h1": 1,
+      "page": "/books.html",
+      "scroll": 320,
+      "width": 320
+    },
+    {
+      "h1": 1,
+      "page": "/about.html",
+      "scroll": 320,
+      "width": 320
+    },
+    {
+      "h1": 1,
+      "page": "/contact.html",
+      "scroll": 320,
+      "width": 320
+    },
+    {
+      "h1": 1,
+      "page": "/index.html",
+      "scroll": 768,
+      "width": 768
+    },
+    {
+      "h1": 1,
+      "page": "/books.html",
+      "scroll": 768,
+      "width": 768
+    },
+    {
+      "h1": 1,
+      "page": "/about.html",
+      "scroll": 768,
+      "width": 768
+    },
+    {
+      "h1": 1,
+      "page": "/contact.html",
+      "scroll": 768,
+      "width": 768
+    },
+    {
+      "h1": 1,
+      "page": "/index.html",
+      "scroll": 1024,
+      "width": 1024
+    },
+    {
+      "h1": 1,
+      "page": "/books.html",
+      "scroll": 1024,
+      "width": 1024
+    },
+    {
+      "h1": 1,
+      "page": "/about.html",
+      "scroll": 1024,
+      "width": 1024
+    },
+    {
+      "h1": 1,
+      "page": "/contact.html",
+      "scroll": 1024,
+      "width": 1024
+    },
+    {
+      "h1": 1,
+      "page": "/index.html",
+      "scroll": 1440,
+      "width": 1440
+    },
+    {
+      "h1": 1,
+      "page": "/books.html",
+      "scroll": 1440,
+      "width": 1440
+    },
+    {
+      "h1": 1,
+      "page": "/about.html",
+      "scroll": 1440,
+      "width": 1440
+    },
+    {
+      "h1": 1,
+      "page": "/contact.html",
+      "scroll": 1440,
+      "width": 1440
+    }
+  ],
+  "bookFilter": {
+    "storyCollections": 2,
+    "emptyResults": 0,
+    "resetResults": 4
+  },
+  "bookDialog": {
+    "opens": true,
+    "escapeCloses": true,
+    "returnsFocus": true
+  },
+  "mobileMenu": {
+    "opens": true,
+    "escapeCloses": true
+  },
+  "contact": {
+    "requiredFieldValidation": true,
+    "preparesReviewableMailtoDraft": true,
+    "editingInvalidatesPriorDraft": true,
+    "messagesSent": 0,
+    "submissionsToServer": 0
+  },
+  "assets": {
+    "allHomepageImagesLoaded": true,
+    "selfHostedFonts": true
+  },
+  "browserErrorsObserved": 0,
+  "publication": {
+    "deployed": false,
+    "pushedToGitHub": false,
+    "originalWixSiteChanged": false
+  },
+  "limits": [
+    "Not an independent WCAG certification",
+    "No live email delivery or payment backend",
+    "No measured Core Web Vitals claim"
+  ],
+  "refinementChecks": {
+    "justifiedBodyProse": true,
+    "palette": "midnight blue, muted teal, pale blue paper",
+    "responsiveObservedWidths": [
+      355,
+      853,
+      1600
+    ],
+    "allFourPagesWithoutHorizontalOverflow": true,
+    "storyFilterCount": 2,
+    "emptySearchCount": 0,
+    "bookDetailsOpenAndClose": true,
+    "browserErrorsObserved": 0,
+    "reducedMotion": "CSS and JavaScript implementation reviewed; system setting not changed"
+  },
+  "mobileNavigationRefinement": {
+    "observedPhoneWidth": 389,
+    "observedDesktopWidth": 1280,
+    "menuOpens": true,
+    "escapeClosesAndRestoresInteraction": true,
+    "shiftTabWrapsToLastLink": true,
+    "linkNavigatesAndCloses": true,
+    "desktopNavigationVisibleAndToggleHidden": true,
+    "horizontalOverflow": false,
+    "consoleErrorsObserved": 0
+  },
+  "fullRedesign": {
+    "date": "2026-12-13",
+    "direction": "The reading room: forest ink, cool paper, literary scale and exhibition-style books",
+    "pages": 4,
+    "observedResponsiveWidths": [
+      288,
+      691,
+      1296
+    ],
+    "horizontalOverflow": false,
+    "menuOpenAndEscapeClose": true,
+    "storyCollectionResults": 2,
+    "emptySearchResults": 0,
+    "resetResults": 4,
+    "bookDetailsOpenAndClose": true,
+    "reviewableContactDraft": true,
+    "messagesSent": 0,
+    "browserErrorsObserved": 0,
+    "mediaSectionImages": 0,
+    "reducedMotion": "CSS and JavaScript support retained; OS setting not changed"
+  },
+  "editorialRefinement": {
+    "nameLedOpening": true,
+    "portraitInColor": true,
+    "palette": "black ink and oxide red",
+    "careerNarrative": "English, industry and academia",
+    "responsiveObservedWidths": [
+      320,
+      433,
+      768,
+      1280
+    ],
+    "horizontalOverflowObserved": false,
+    "browserErrorsObserved": 0
+  },
+  "cinematicRefinement": {
+    "theme": "consistent dark gallery with pale blue accents",
+    "responsiveWidthsObserved": [
+      320,
+      768,
+      1280
+    ],
+    "horizontalOverflowObserved": false,
+    "mobileMenuAndEscape": true,
+    "storyFilterResults": 2,
+    "bookDialogOpensAndCloses": true,
+    "contactDraftPrepared": true,
+    "messagesSent": 0,
+    "browserErrorsObserved": 0,
+    "mediaSectionImages": 0
+  },
+  "cinematicPolish": {
+    "responsiveWidths": [
+      320,
+      768,
+      1280
+    ],
+    "allFourPagesFit": true,
+    "consoleErrorsObserved": 0,
+    "contactDraftPrepared": true,
+    "messagesSent": 0,
+    "formInstructionsAssociated": true,
+    "mobileTimelineVisuallyReviewed": true
+  },
+  "typographyRefinement": {
+    "families": [
+      "Antonio",
+      "Bodoni Moda",
+      "Commissioner"
+    ],
+    "selfHostedWoff2": 4,
+    "licenseFilesIncluded": 3,
+    "responsiveWidths": [
+      320,
+      768,
+      1280
+    ],
+    "allFourPagesWithoutHorizontalOverflow": true,
+    "browserErrorsObserved": 0,
+    "mobileTwoColumnBookTitlesReviewed": true
+  }
+}
