@@ -475,3 +475,60 @@ main .author-welcome .eyebrow{letter-spacing:.12em}
 @media(max-width:1000px){.writing-section .books-grid,.catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.writing-section .book-stage,.catalogue-grid .book-stage{height:320px}.main-nav{gap:16px}.main-nav>a{font-size:.77rem}}
 @media(max-width:760px){.header-inner{gap:12px}.main-nav{gap:10px}.main-nav>a{font-size:.72rem}}
 @media(max-width:640px){.js .main-nav>a{font:400 2.2rem/1.2 var(--serif)}.writing-paths,.video-paths{grid-template-columns:1fr;gap:16px}.writing-section .books-grid,.catalogue-grid{gap:25px 14px}.writing-section .book-stage,.catalogue-grid .book-stage{height:clamp(185px,52vw,270px);padding:16px 12px}.writing-path,.video-path{gap:14px}}
+
+/* Final review polish — a welcoming, book-led editorial site. */
+:root{--line:#55524d;--muted:#d0c9bc;--type-body:1rem}
+.site-header{border-bottom:1px solid var(--line)}
+.site-header .header-inner{border-bottom:0;min-height:78px}
+.site-header .wordmark-name{font-size:1.5rem;line-height:1.15}
+.site-header .wordmark-sub{font-size:.61rem;letter-spacing:.12em}
+.main-nav>a{padding-block:14px;line-height:1.5}
+.main-nav>a[aria-current]{color:var(--ivory);text-decoration-color:var(--gold);text-decoration-thickness:2px}
+main .author-welcome .welcome-inner{gap:clamp(36px,6vw,90px)}
+main .author-welcome .welcome-portrait{max-width:345px}
+main .author-welcome h1{max-width:13ch;text-wrap:balance}
+main .writing-section+ .writing-section:not(.writing-about):not(.book-showcase){border-top:1px solid var(--line)}
+main .writing-section .section-heading>p:not(.eyebrow){max-width:62ch}
+main .writing-paths{gap:24px}
+main .writing-path{border:1px solid var(--line);background:#292d31;gap:16px;border-radius:4px}
+main .writing-path h2{font-size:clamp(1.8rem,2.5vw,2.6rem)}
+main .writing-path h3{font-size:var(--type-subheading);line-height:1.25}
+main .writing-path .button{margin-top:auto}
+main .book-showcase{background:var(--ivory);color:var(--charcoal);border-block:1px solid var(--gold)}
+main .book-showcase h2,main .book-showcase h3,main .book-showcase .eyebrow,main .book-showcase .book-subtitle,main .book-showcase .book-detail-link,main .book-showcase .text-link{color:var(--charcoal)}
+main .book-showcase .book-stage{background:#e6dfd3;border:1px solid #d2c6b2;box-shadow:none}
+main .book-showcase .cover-placeholder{color:var(--charcoal)}
+main .writing-section .book-card,main .catalogue-grid .book-card{display:flex;flex-direction:column;min-width:0}
+main .writing-section .book-info,main .catalogue-grid .book-info{display:flex;flex-direction:column;flex:1;align-items:flex-start;gap:10px;padding-top:18px}
+main .writing-section .book-info :is(h2,h3,p),main .catalogue-grid .book-info :is(h2,h3,p){margin:0;text-wrap:pretty}
+main .writing-section .book-detail-link,main .catalogue-grid .book-detail-link{margin-top:auto;min-height:44px;padding-top:8px;align-self:flex-start}
+main .writing-section .book-stage,main .catalogue-grid .book-stage{height:clamp(230px,26vw,350px);border-radius:3px}
+main .collection-note{padding:24px 0;border:0;gap:14px}
+main .collection-note + .text-link{display:inline-block;margin-top:20px}
+main .writing-about .section-heading p:not(.eyebrow){font-size:var(--type-body);line-height:1.8}
+main .about-opening>img{filter:none;mask-image:none;clip-path:none;object-fit:contain;object-position:center;max-height:440px}
+main .email-link{font-size:clamp(1.55rem,2.5vw,2.6rem)}
+main .contact-context h2,main .contact-form h2{font-size:var(--type-subheading)}
+.site-footer{padding-top:44px}
+.site-footer .footer-top{gap:18px;padding-bottom:25px}
+.site-footer .footer-top .wordmark-name{font-size:clamp(1.6rem,3vw,2.5rem)}
+.site-footer .footer-top .wordmark-sub{font-size:.63rem}
+.site-footer .footer-bottom{padding-block:20px}
+[data-video-nav][hidden],[data-video-section][hidden],[data-video-card][hidden],[data-video-fallback][hidden]{display:none!important}
+@media(hover:hover){main .book-showcase .book-stage:hover{background:#dcd2c1}main .book-showcase .book-detail-link:hover,main .book-showcase .text-link:hover{color:#665234}}
+@media(max-width:1000px){main .writing-section .book-stage,main .catalogue-grid .book-stage{height:300px}}
+@media(max-width:640px){
+ :root{--type-body:.95rem}
+ .site-header .header-inner{min-height:72px}
+ .site-header .wordmark-name{font-size:1.25rem}
+ .site-header .wordmark-sub{font-size:.52rem}
+ .js .main-nav>a{font-size:2rem}
+ main .author-welcome .welcome-inner{gap:28px;padding-block:38px}
+ main .author-welcome h1{max-width:100%}
+ main .author-welcome .welcome-portrait{max-width:280px}
+ main .writing-paths{gap:14px}
+ main .writing-section .book-stage,main .catalogue-grid .book-stage{height:clamp(175px,51vw,260px)}
+ main .writing-section .book-info,main .catalogue-grid .book-info{gap:8px;padding-top:13px}
+ main .about-opening>img{height:auto;max-height:360px}
+ .site-footer{padding-top:34px}
+}
