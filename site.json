@@ -2,13 +2,17 @@
   "author": {
     "name": "William J. Rothwell",
     "displayName": "Dr. William J. Rothwell",
-    "role": "Author, educator & storyteller",
+    "role": "Author of fiction and nonfiction",
     "email": "wjr9@psu.edu",
     "portrait": "assets/images/william-rothwell-portrait.avif",
     "portraitAlt": "Dr. William J. Rothwell, wearing glasses, a dark suit and a red tie",
     "amazon": "https://www.amazon.com/stores/author/B08RQJQ2Z3/allbooks",
     "faculty": "https://ed.psu.edu/directory/dr-william-rothwell",
-    "hallOfFame": "https://halloffame.outreach.ou.edu/Inductions/Inductee-Details/william-j-rothwell"
+    "hallOfFame": "https://halloffame.outreach.ou.edu/Inductions/Inductee-Details/william-j-rothwell",
+    "youtube": {
+      "fiction": "",
+      "nonfiction": ""
+    }
   },
   "images": {
     "reading": "assets/images/reading-detail.avif",
@@ -26,7 +30,8 @@
       "alt": "At the Crossroads of Fire and Choice book cover, by William J. Rothwell",
       "description": "Enter The Hekate Saga with its first book, At the Crossroads of Fire and Choice.",
       "detail": "The opening book in The Hekate Saga. Explore the author’s Amazon catalogue for the publisher’s description, available editions and current purchase information.",
-      "tone": "mist"
+      "tone": "mist",
+      "collection": "fiction"
     },
     {
       "id": "central-illinois",
@@ -38,7 +43,8 @@
       "alt": "Central, Illinois: Stories of a Small Town book cover, by William J. Rothwell",
       "description": "Small-town life takes the foreground in this collection of stories.",
       "detail": "Central, Illinois carries the subtitle Stories of a Small Town. Visit the author’s Amazon catalogue for the full description and available editions.",
-      "tone": "blue"
+      "tone": "blue",
+      "collection": "fiction"
     },
     {
       "id": "relics",
@@ -50,7 +56,8 @@
       "alt": "Relics of the Lost World book cover, by William J. Rothwell",
       "description": "A collection of short stories about the discovery of lost antiquities.",
       "detail": "Discover a short-story collection centred on lost antiquities. The author’s Amazon catalogue contains the publisher’s description, formats and purchase options.",
-      "tone": "stone"
+      "tone": "stone",
+      "collection": "fiction"
     },
     {
       "id": "sun-king",
@@ -62,7 +69,8 @@
       "alt": "The Sun King Awakens book cover, by William J. Rothwell",
       "description": "Explore another title from William J. Rothwell’s fiction collection.",
       "detail": "Explore The Sun King Awakens in the author’s fiction collection. Visit the Amazon store for the publisher’s full description, current editions and purchase information.",
-      "tone": "sand"
+      "tone": "sand",
+      "collection": "fiction"
     }
   ],
   "features": [
@@ -158,11 +166,11 @@
     ]
   },
   "positioning": {
-    "eyebrow": "Educator. Researcher. Author.",
-    "headline": "William J.",
+    "eyebrow": "Author of fiction and nonfiction",
+    "headline": "William J. Rothwell",
     "headlineSecond": "Rothwell.",
     "headlineEmphasis": "",
-    "introduction": "He began in English. His career became a study of how people learn, work and lead. Over 40 years in education, research, consulting and professional writing; emeritus Distinguished Professor of Education at Penn State.",
+    "introduction": "Explore novels, poetry, short stories, stage plays and television scripts, alongside professional books on learning, talent and organization development.",
     "experienceSource": "https://www.psu.edu/news/education/story/rothwell-named-international-adult-and-continuing-education-hall-fame",
     "areas": [
       {
@@ -178,6 +186,6 @@
         "description": "Research and writing on succession planning, talent management and developing future leaders."
       }
     ],
-    "sceneDescription": "An educator and author with over 40 years in learning and development. Emeritus Distinguished Professor of Education at Penn State."
+    "sceneDescription": "Explore novels, poetry, short stories, stage plays and television scripts, alongside professional books on learning, talent and organization development."
   }
 }
