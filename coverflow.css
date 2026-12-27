@@ -1,0 +1,131 @@
+/* 3D cover flow — keeps the existing charcoal, ivory and brass editorial palette. */
+main .coverflow {
+ --cover-height:clamp(230px,30vw,340px);
+ --cover-width:calc(var(--cover-height) * .71);
+ --cover-step:clamp(85px,12.5vw,156px);
+ color:var(--ivory,#f3eee4);
+ border:1px solid var(--line,#55524d);
+ border-radius:5px;
+ overflow:hidden;
+ background:#1b1e22;
+}
+main .coverflow-scene {
+ position:relative;
+ padding-top:8px;
+ background:radial-gradient(ellipse at 50% 55%,#50514b 0%,#333638 40%,#1b1e22 78%);
+}
+main .coverflow-viewport {
+ width:100%;
+ overflow-x:auto;
+ overflow-y:hidden;
+ scroll-snap-type:x mandatory;
+ scrollbar-width:none;
+ overscroll-behavior-x:contain;
+ cursor:grab;
+ touch-action:pan-x pan-y;
+}
+main .coverflow-viewport::-webkit-scrollbar {display:none}
+main .coverflow-viewport.is-dragging {cursor:grabbing;scroll-snap-type:none;user-select:none}
+main .coverflow-viewport:focus-visible {outline-offset:-4px}
+main .coverflow .coverflow-track {
+ display:flex;
+ box-sizing:content-box;
+ width:max-content;
+ min-width:0;
+ max-width:none;
+ height:calc(var(--cover-height) + 95px);
+ padding:0 var(--flow-edge, 0px);
+ gap:0;
+ align-items:stretch;
+}
+main .coverflow .coverflow-track > .book-card {
+ flex:0 0 var(--cover-step);
+ width:var(--cover-step);
+ min-width:var(--cover-step);
+ position:relative;
+ display:block;
+ scroll-snap-align:center;
+ scroll-snap-stop:always;
+}
+main .coverflow .coverflow-track .book-info {display:none}
+main .coverflow .coverflow-track .book-stage {
+ position:absolute;
+ left:50%;
+ top:22px;
+ width:var(--cover-width);
+ height:var(--cover-height);
+ padding:0;
+ border:0;
+ border-radius:2px;
+ overflow:visible;
+ background:transparent;
+ box-shadow:none;
+ cursor:pointer;
+ transform-origin:center center;
+ transform:translate(-50%,var(--flow-drop,0px)) perspective(1000px) rotateY(var(--flow-angle,0deg)) scale(var(--flow-scale,1));
+}
+main .coverflow .coverflow-track .book-stage img {
+ display:block;
+ width:100%;
+ height:100%;
+ max-width:none;
+ object-fit:contain;
+ border-radius:2px;
+ transform:none!important;
+ filter:brightness(calc(1 - var(--flow-shade,0))) drop-shadow(0 7px 10px #0008);
+ -webkit-box-reflect:below 4px linear-gradient(transparent 72%,#0004 100%);
+ pointer-events:none;
+ user-select:none;
+}
+main .coverflow .coverflow-track .book-stage .cover-placeholder {
+ width:100%;
+ height:100%;
+ display:grid;
+ place-items:center;
+ padding:15px;
+ background:linear-gradient(105deg,#2b3035,#444749);
+ border:1px solid var(--gold,#bfa477);
+ border-radius:2px;
+ font-size:clamp(1rem,2vw,1.5rem);
+}
+main .coverflow .coverflow-track .book-stage:focus-visible {outline:2px solid var(--gold,#d1b184);outline-offset:6px}
+main .coverflow .coverflow-caption {
+ position:relative;
+ text-align:center;
+ padding:0 22px 12px;
+ min-height:115px;
+ margin-top:-14px;
+}
+main .coverflow .coverflow-title {
+ font-size:clamp(1.45rem,3vw,2.25rem);
+ line-height:1.2;
+ color:var(--ivory,#f3eee4);
+ margin:0 auto;
+ max-width:31ch;
+}
+main .coverflow .coverflow-caption .coverflow-author {text-align:center;text-align-last:center;color:var(--muted,#d0c9bc);font-size:.85rem;margin:9px 0 0}
+main .coverflow .coverflow-detail {min-height:44px;margin:3px auto 0;color:var(--gold,#d1b184)}
+main .coverflow-controls {
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:16px;
+ padding:12px 24px 23px;
+}
+main .coverflow-arrow {
+ width:44px;height:44px;flex:none;
+ border:1px solid var(--line,#55524d);
+ border-radius:50%;background:transparent;
+ color:var(--ivory,#f3eee4);
+ font:2rem/1 var(--sans,Arial,sans-serif);
+}
+main .coverflow-arrow:not(:disabled):hover {background:var(--gold,#d1b184);color:#21252a;border-color:var(--gold,#d1b184)}
+main .coverflow-arrow:disabled {opacity:.28;cursor:default}
+main .coverflow-range {width:min(260px,40%);min-width:60px;accent-color:var(--gold,#d1b184);cursor:pointer}
+main .coverflow-count {font-size:.75rem;color:var(--muted,#d0c9bc);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:36px}
+@media(max-width:640px){
+ main .coverflow {--cover-height:clamp(215px,61vw,270px);--cover-step:clamp(74px,22vw,100px)}
+ main .coverflow .coverflow-track {height:calc(var(--cover-height) + 75px)}
+ main .coverflow-controls {gap:10px;padding:6px 13px 19px}
+ main .coverflow .coverflow-caption {min-height:110px;padding-inline:14px}
+}

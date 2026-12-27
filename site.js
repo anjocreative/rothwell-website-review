@@ -1,4 +1,5 @@
 import {startMotion} from './motion.js';
+import {initCoverflows} from './coverflow.js?v=20261227';
 document.documentElement.classList.add('js');
 
 const $ = selector => document.querySelector(selector);
@@ -37,6 +38,7 @@ try{
  for(const fallback of document.querySelectorAll('[data-video-fallback]'))fallback.hidden=hasVideo;
 }catch(error){console.warn('Catalogue data could not be refreshed:',error);}
 
+const coverflows=initCoverflows(config?.author?.name);
 const motion=startMotion();
 const menu=$('.menu-toggle'),nav=$('#main-nav');
 const mobileMenu=matchMedia('(max-width:640px)');
@@ -69,16 +71,16 @@ document.addEventListener('keydown',event=>{
 const dialog=$('#book-dialog'),content=$('#book-dialog-content');
 let lastBookButton=null,bookRequest=0;
 function showBookShell(){content.innerHTML='<h2 id="dialog-title">Book details</h2><p role="status">Opening book details…</p>';if(!dialog.open)dialog.showModal();}
-for(const button of document.querySelectorAll('[data-book]')){
- button.addEventListener('click',async()=>{
+document.addEventListener('click',async event=>{
+ const button=event.target.closest('[data-book]');
+ if(!button||!dialog)return;
   lastBookButton=button;const request=++bookRequest;showBookShell();
   try{
    const data=await getConfig();if(!dialog.open||request!==bookRequest)return;
    const book=data.books.find(item=>item.id===button.dataset.book);if(!book)throw Error('This title is unavailable. Explore the author’s Amazon store for the complete catalogue.');
    content.innerHTML=`<div class="dialog-book">${safeUrl(book.image)?`<img src="${escapeHtml(safeUrl(book.image))}" alt="${escapeHtml(book.alt||book.title+' book cover')}" width="350" height="500">`:'<span class="cover-placeholder">Cover not available</span>'}<div><p class="eyebrow">${escapeHtml(book.categoryLabel)}</p><h2 id="dialog-title">${escapeHtml(book.title)}</h2><p class="dialog-subtitle">${escapeHtml(book.subtitle)}</p><p class="dialog-description">${escapeHtml(book.detail||book.description||'')}</p><a class="button" href="${escapeHtml(safeUrl(book.url||data.author.amazon))}" target="_blank" rel="noopener noreferrer">Amazon store<span class="sr-only"> (opens in a new tab)</span></a></div></div>`;
   }catch(error){if(dialog.open&&request===bookRequest)content.innerHTML=`<h2 id="dialog-title">Book details unavailable</h2><p class="dialog-description" role="alert">${escapeHtml(error.message)}</p><p><a class="text-link" href="books.html">Browse books</a></p>`;}
- });
-}
+});
 $('.dialog-close')?.addEventListener('click',()=>dialog.close());
 dialog?.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}});
 dialog?.addEventListener('close',()=>{bookRequest++;lastBookButton?.focus();});
@@ -97,7 +99,8 @@ if(search){
   for(const button of filters)button.setAttribute('aria-pressed',String(button.dataset.filter===category));
   count.textContent=visible===cards.length&&!query&&category==='all'?`${visible} books in the collection`:`${visible} ${visible===1?'book':'books'} found`;
   empty.hidden=visible>0;
-  if(animate)motion.showResults(cards.filter(card=>!card.hidden));
+  const carousel=coverflows.get(document.querySelector('.catalogue-grid'));
+  if(carousel)carousel.refresh();else if(animate)motion.showResults(cards.filter(card=>!card.hidden));
   const url=new URL(location.href);query?url.searchParams.set('q',search.value.trim()):url.searchParams.delete('q');category==='all'?url.searchParams.delete('category'):url.searchParams.set('category',category);history.replaceState(null,'',url);
  }
  filters.forEach(button=>button.addEventListener('click',()=>{category=button.dataset.filter;filterBooks(true);}));search.addEventListener('input',()=>filterBooks(false));
@@ -127,3 +130,4 @@ form?.addEventListener('submit',async event=>{
 
 // An edited message must be prepared again before its draft can be opened.
 form?.addEventListener('input',()=>{const draft=document.querySelector('#email-draft');if(draft)draft.hidden=true;});
+
