@@ -15,7 +15,7 @@ export function initCoverflows(author = 'William J. Rothwell'){
   grid.before(root);viewport.append(grid);grid.classList.add('coverflow-track');grid.hidden=false;
   const books=cards.map(card=>{
    const button=card.querySelector('.book-stage');
-   const book={card,button,id:button.dataset.book,title:card.querySelector('.book-info :is(h2,h3)').textContent.trim()};
+   const book={card,button,id:button.dataset.book,author:card.dataset.author,title:card.querySelector('.book-info :is(h2,h3)').textContent.trim()};
    button.querySelector('img')?.setAttribute('draggable','false');
    return book;
   });
@@ -25,7 +25,7 @@ export function initCoverflows(author = 'William J. Rothwell'){
    if(!book||book===selected)return;
    selected=book;
    title.textContent=book.title;
-   byline.textContent=author;
+   byline.textContent=book.author||author;
    detail.dataset.book=book.id;
    detail.setAttribute('aria-label','About this book: '+book.title);
    count.textContent=(index+1)+' / '+visible.length;
