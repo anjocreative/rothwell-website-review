@@ -73,7 +73,7 @@ main .coverflow .coverflow-track .book-stage img {
  border-radius:2px;
  transform:none!important;
  filter:brightness(calc(1 - var(--flow-shade,0))) drop-shadow(0 7px 10px #0008);
- -webkit-box-reflect:below 4px linear-gradient(transparent 72%,#0004 100%);
+ -webkit-box-reflect:below 4px linear-gradient(transparent 78%,#0003 100%);
  pointer-events:none;
  user-select:none;
 }
@@ -94,7 +94,7 @@ main .coverflow .coverflow-caption {
  text-align:center;
  padding:0 22px 12px;
  min-height:115px;
- margin-top:-14px;
+ margin-top:0;
 }
 main .coverflow .coverflow-title {
  font-size:clamp(1.45rem,3vw,2.25rem);
@@ -103,7 +103,7 @@ main .coverflow .coverflow-title {
  margin:0 auto;
  max-width:31ch;
 }
-main .coverflow .coverflow-caption .coverflow-author {text-align:center;text-align-last:center;color:var(--muted,#d0c9bc);font-size:.85rem;margin:9px 0 0}
+main .coverflow .coverflow-caption .coverflow-author {text-align:center!important;text-align-last:center!important;color:var(--muted,#d0c9bc);font-size:.85rem;margin:9px 0 0}
 main .coverflow .coverflow-detail {min-height:44px;margin:3px auto 0;color:var(--gold,#d1b184)}
 main .coverflow-controls {
  display:flex;
