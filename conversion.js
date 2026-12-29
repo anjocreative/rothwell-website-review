@@ -5,10 +5,26 @@ const all=(s,root=document)=>[...root.querySelectorAll(s)];
 const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const configPromise=fetch('site.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Configuration unavailable');return r.json()}).catch(()=>null);
 const menu=$('.menu-toggle'),nav=$('#main-nav'),mobile=matchMedia('(max-width:900px)');
+let menuOpen=false, savedScroll={x:0,y:0};
 function setMenu(open,returnFocus=false){
- open=open&&mobile.matches;nav?.classList.toggle('is-open',open);menu?.setAttribute('aria-expanded',String(open));if(menu)$('.menu-label',menu).textContent=open?'Close':'Menu';document.body.classList.toggle('menu-open',open);
+ open=Boolean(open&&mobile.matches);
+ if(open&&!menuOpen){
+  savedScroll={x:window.scrollX,y:window.scrollY};
+  document.body.style.setProperty('--menu-scroll-top',-(savedScroll.y)+'px');
+  document.body.classList.add('menu-open');
+  document.documentElement.classList.add('menu-scroll-locked');
+ }else if(!open&&menuOpen){
+  document.body.classList.remove('menu-open');
+  document.body.style.removeProperty('--menu-scroll-top');
+  document.documentElement.classList.remove('menu-scroll-locked');
+  // The fixed body is restored to precisely the previous reading position.
+  window.scrollTo({left:savedScroll.x,top:savedScroll.y,behavior:'instant'});
+ }
+ menuOpen=open;
+ nav?.classList.toggle('is-open',open);menu?.setAttribute('aria-expanded',String(open));
+ if(menu)$('.menu-label',menu).textContent=open?'Close':'Menu';
  for(const region of all('main,.site-footer'))region.inert=open;
- if(returnFocus)menu?.focus();
+ if(returnFocus)menu?.focus({preventScroll:true});
 }
 menu?.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
 nav?.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
