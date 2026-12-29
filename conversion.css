@@ -422,3 +422,6 @@ main[id],main [id],.site-footer[id],.site-footer [id],section[id]{scroll-margin-
  .site-header .wordmark-sub{font-size:10px;line-height:1.4;letter-spacing:.10em;white-space:nowrap}
  .js .site-header .main-nav{padding-top:22px}
 }
+
+/* Keep the four footer labels on one line at the narrowest breakpoint. */
+@media(max-width:360px){.site-footer .footer-bottom>div>a{font-size:.8125rem;white-space:nowrap;padding-inline:2px}}
