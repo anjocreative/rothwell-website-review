@@ -133,7 +133,7 @@
 .selected-section{background:#efede7}.selected-section .section-heading{max-width:700px}.selected-section .section-heading h2{font-size:clamp(3.5rem,5.7vw,5.8rem)}
 .tone-mist{background:#dcd9d0}.tone-blue{background:#deded5}.tone-stone{background:#e0d9ce}.tone-sand{background:#d9d9d0}
 .books-grid{column-gap:65px;row-gap:60px}.book-stage{background:transparent;border-bottom:1px solid #c8c3b7;height:420px;padding:25px 40px 35px}.book-info h2,.book-info h3{font-size:2rem}
-.legacy-closing{background:var(--paper);border-top:1px solid var(--line);text-align:left}.legacy-closing>.wrap{display:grid;grid-template-columns:1fr auto;gap:24px 60px;align-items:center}.legacy-closing .eyebrow{grid-column:1/-1}.legacy-closing h2{margin:0;font-size:4.5rem}.legacy-closing p:not(.eyebrow){grid-column:1;max-width:480px;margin:0}.legacy-closing .button{grid-column:2;grid-row:2/4;margin:0}
+.legacy-closing{background:var(--paper);border-top:1px solid var(--line);text-align:left}.legacy-closing>.wrap{display:grid;grid-template-columns:1fr auto;gap:24px 60px;align-items:center}.legacy-closing .eyebrow{grid-column:1/-1}.legacy-closing h2{margin:0;font-size:4.5rem}.legacy-closing p:not(.eyebrow){grid-column:1;max-width:480px;margin:0}.legacy-closing>.wrap>.button{grid-column:2;grid-row:2/4;margin:0}
 .about-opening>img,.portrait-frame img{filter:none}.about-opening h1{font-size:clamp(4rem,6.5vw,6.7rem)}
 .footer-top .wordmark-name{font-size:clamp(2.8rem,5.7vw,5.5rem)}.footer-top>p{font: .85rem/1.8 var(--sans)}
 @media(hover:hover){.button:hover{background:#832a20;border-color:#832a20;box-shadow:none}.button-outline:hover{background:var(--ink);border-color:var(--ink)}.button-light:hover{background:#fff;border-color:#fff;color:var(--ink)}}
@@ -147,7 +147,7 @@
  .legacy-overview>.wrap{grid-template-columns:1fr;gap:32px}.legacy-overview .section-heading{grid-column:1}.legacy-overview .section-heading h2{font-size:4rem}.legacy-overview .heading-description{font-size:.83rem}.legacy-areas{grid-column:1;grid-row:auto;gap:24px}.legacy-areas h3{text-align:left;font-size:1rem}.legacy-areas p{font-size:.83rem}.legacy-overview>.wrap>.text-link{grid-column:1}
  .recognition .section-heading h2{font-size:2.9rem}.feature-row{grid-template-columns:1fr;gap:16px}.feature-row>.text-link{grid-column:1}.feature-row h3{font-size:1.9rem}
  .selected-section .section-heading h2{font-size:3.2rem}.books-grid{gap:38px}.book-stage,.catalogue-grid .book-stage{height:370px;padding:22px 32px 30px}.book-info h2,.book-info h3{font-size:1.9rem}
- .legacy-closing{text-align:center}.legacy-closing>.wrap{grid-template-columns:1fr;gap:23px}.legacy-closing .eyebrow,.legacy-closing p:not(.eyebrow),.legacy-closing .button{grid-column:1;grid-row:auto}.legacy-closing h2{font-size:3.2rem}.legacy-closing .button{justify-self:center}.legacy-closing p:not(.eyebrow){margin-inline:auto}
+ .legacy-closing{text-align:center}.legacy-closing>.wrap{grid-template-columns:1fr;gap:23px}.legacy-closing .eyebrow,.legacy-closing p:not(.eyebrow),.legacy-closing>.wrap>.button{grid-column:1;grid-row:auto}.legacy-closing h2{font-size:3.2rem}.legacy-closing .button{justify-self:center}.legacy-closing p:not(.eyebrow){margin-inline:auto}
  .about-opening h1{font-size:3.6rem}.footer-top .wordmark-name{font-size:2.8rem}
 }
 @media(max-width:370px){.legacy-portrait img{height:360px}.book-stage,.catalogue-grid .book-stage{height:320px}.about-opening h1{font-size:3.15rem}}

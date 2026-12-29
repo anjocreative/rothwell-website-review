@@ -326,3 +326,22 @@ body[data-page="nonfiction"] main .catalogue-section{background:var(--ivory)}
  main .home-discover .path-covers{max-width:190px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Shared action rows: keep labels in normal document flow with reliable spacing. */
+main :is(.button-group,.welcome-actions,.hero-actions) {
+ display:flex;flex-wrap:wrap;align-items:center;gap:12px;min-width:0;max-width:100%;
+}
+main .author-welcome .welcome-actions {gap:12px}
+main :is(.button-group,.welcome-actions,.hero-actions)>:is(.button,.text-link,.text-button) {
+ position:relative;inset:auto;flex:0 1 auto;min-width:0;max-width:100%;margin:0;white-space:normal;overflow-wrap:anywhere;grid-area:auto;
+}
+main :is(.button-group,.welcome-actions,.hero-actions)>.button {text-align:center}
+main :is(.button-group,.welcome-actions,.hero-actions)>.button::after {flex-shrink:0}
+main .button-group>.text-link {display:inline-flex;align-items:center;min-height:44px}
+/* The closing layout reserves one grid cell for the entire row, not one cell per button. */
+main .legacy-closing>.wrap:has(>.button-group) {grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+main .legacy-closing>.wrap>.button-group {grid-column:2;grid-row:1/span 2;justify-self:end;justify-content:flex-end}
+@media(max-width:760px){
+ main .legacy-closing>.wrap:has(>.button-group) {grid-template-columns:minmax(0,1fr)}
+ main .legacy-closing>.wrap>.button-group {grid-column:1;grid-row:auto;justify-self:center;justify-content:center}
+}
