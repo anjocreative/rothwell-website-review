@@ -345,3 +345,29 @@ main .legacy-closing>.wrap>.button-group {grid-column:2;grid-row:1/span 2;justif
  main .legacy-closing>.wrap:has(>.button-group) {grid-template-columns:minmax(0,1fr)}
  main .legacy-closing>.wrap>.button-group {grid-column:1;grid-row:auto;justify-self:center;justify-content:center}
 }
+
+/* Mobile hero: preserve identity/proof/actions order and give the imagery more room. */
+@media(max-width:640px){
+ main .author-welcome h1{font-size:clamp(2.25rem,9.75vw,2.5rem);line-height:1.06;letter-spacing:-.035em}
+ main .author-welcome .welcome-copy>.eyebrow{font-size:.75rem;line-height:1.5}
+ main .author-welcome .hero-credentials{font-size:.8125rem;line-height:1.6}
+ main .author-welcome .welcome-description{line-height:1.6}
+ main .hero-visual{grid-template-columns:minmax(0,1fr);width:100%;max-width:380px;gap:24px;align-items:start;padding:0 10px 8px 0}
+ main .author-welcome .welcome-portrait{max-width:100%;justify-self:stretch;padding:8px;margin:0;border-radius:10px;background:#dbc9ae}
+ main .author-welcome .welcome-portrait::before{border-radius:10px;inset:9px -9px -9px 9px}
+ main .author-welcome .welcome-portrait img{width:100%;height:auto;aspect-ratio:5/4;max-height:none;object-fit:cover;object-position:center 9%;filter:sepia(.19) contrast(.82) brightness(1.09);border-radius:6px}
+ main .author-welcome .welcome-portrait figcaption{font-size:.75rem;line-height:1.5;margin:8px 4px 2px}
+ main .hero-release{display:grid;grid-template-columns:minmax(88px,110px) minmax(0,1fr);align-items:center;gap:16px;width:100%;padding:15px 2px 0;border-top:1px solid #c8b491}
+ main .hero-release-label{padding:0;gap:8px;font-size:1.2rem;line-height:1.23}
+ main .hero-release-label .eyebrow{font-size:.75rem;line-height:1.5;letter-spacing:.11em}
+ main .hero-release img{aspect-ratio:7/10;object-fit:contain}
+ .js .menu-toggle .menu-label{font-size:.75rem}
+}
+/* Keep both rotating menu strokes anchored to one shared center. */
+@media(max-width:900px){
+ .menu-toggle .menu-icon{flex:none;width:24px;height:18px}
+ .menu-toggle .menu-icon i{left:0;right:auto;top:4px;width:24px;height:2px;border-radius:1px;transform-origin:center;transform:rotate(0deg)}
+ .menu-toggle .menu-icon i:last-child{left:auto;right:0;top:12px;width:17px}
+ .menu-toggle[aria-expanded=true] .menu-icon i{left:0;right:auto;top:8px;width:24px;transform:rotate(45deg)}
+ .menu-toggle[aria-expanded=true] .menu-icon i:last-child{left:0;right:auto;top:8px;width:24px;transform:rotate(-45deg)}
+}
